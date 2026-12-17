@@ -12,7 +12,9 @@ The experience moves from a planet-scale view of Earth into the ocean, descends 
 
 **A Colour-Constancy and Boundary-Aware Multi-Task Network for Fine-Grained Underwater Coral Reef Semantic Segmentation**
 
-Authors: Md Zillur Rahman Saimon, Pravallika Kondapalli, Sourav Das Polok, Muhammad Aumlanul Abrar.
+**AGU26 presenter:** Md Zillur Rahman Saimon · University of Portsmouth, UK (research affiliation). [View the AGU26 iPoster](https://agu26.ipostersessions.com/default.aspx?s=D1-18-23-5C-57-10-A3-34-1C-45-A2-1E-3E-36-A0-45&guestview=true) (OS21E-VR9685).
+
+Original AGU26 abstract byline: Md Zillur Rahman Saimon, Pravallika Kondapalli, Sourav Das Polok, Muhammad Aumlanul Abrar.
 
 The supplied abstract describes CCA-Net as combining:
 
@@ -22,7 +24,17 @@ The supplied abstract describes CCA-Net as combining:
 - Hierarchical coarse segmentation supervision
 - Composite Cross-Entropy, Dice, Boundary BCE and Coarse Segmentation losses
 
-Reported CoralScapes results in the abstract: **82.80% accuracy** and **58.0% mIoU**.
+The AGU26 abstract reports **58.0% mIoU** and **82.80% pixel accuracy** on Coralscapes. The test split and matched baseline scores are not specified in the abstract.
+
+| Published external benchmark | Pixel accuracy | mIoU |
+| --- | ---: | ---: |
+| SegFormer MiT-B2 | 80.90% | 54.68% |
+| UNet++ (ResNet50) | 75.59% | 42.91% |
+| DeepLabV3+ (ResNet50) | 78.17% | 45.72% |
+
+Source: [Sauder et al. (2025), Table 2](https://openaccess.thecvf.com/content/ICCV2025W/CVAUI%20%26%20AAMVEM/papers/Sauder_The_Coralscapes_Dataset_Semantic_Scene_Understanding_in_Coral_Reefs_ICCVW_2025_paper.pdf#page=5). Their test set holds out 392 images from five reef sites. These numbers are context, not a matched comparison with CCA-Net.
+
+**Proposed tests:** isolate the boundary module with a matched ablation and boundary F1, report rare-class IoU and sample counts, and measure transfer on a reef survey outside training.
 
 The site treats these research elements carefully: interactive graphics are explanatory visualisations, not claims of live model inference.
 
