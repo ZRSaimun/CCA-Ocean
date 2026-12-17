@@ -234,8 +234,8 @@
       <div class="research-result__shell">
         <div class="eyebrow">REPORTED IN THE CCA-NET ABSTRACT</div>
         <h2>From difficult pixels<br>to finer reef boundaries.</h2>
-        <div class="result-display"><div><span>ACCURACY</span><strong>82.80<small>%</small></strong></div><div><span>mIoU</span><strong>58.0<small>%</small></strong></div></div>
-        <p>In the submitted abstract, CCA-Net is reported to outperform the baseline SegFormer MiT-B2, with qualitative improvement in coral boundaries and visually similar coral categories. The ablation findings are described as supporting the UCN, BAR decoder and hierarchical supervision.</p>
+        <div class="result-display"><div><span>PIXEL ACCURACY</span><strong>82.80<small>%</small></strong></div><div><span>mIoU</span><strong>58.0<small>%</small></strong></div></div>
+        <p>The AGU26 abstract reports these scores on Coralscapes. The test split and matched baseline scores are not specified, so the reported scores alone do not establish an improvement over SegFormer.</p>
         <div class="result-note">RESEARCH CLAIMS SHOWN HERE ARE LIMITED TO THE PROVIDED ABSTRACT · VISUALS ARE EXPLANATORY, NOT LIVE INFERENCE</div>
       </div>
     </section>
@@ -340,9 +340,9 @@
           <div class="v4-stage-detail"><small id="v4StageTag">COLOUR CONSTANCY</small><h3 id="v4StageTitle">Underwater Colour Normalisation</h3><p id="v4StageCopy">UCN addresses colour inconsistency in underwater imagery before the segmentation backbone processes the scene.</p><div class="v4-flow" id="v4Flow"><i></i><i></i><i></i><i></i><i></i></div></div>
         </div>
         <div class="v4-evidence">
-          <article class="v4-result"><small>PAPER-REPORTED RESULT</small><strong>82.80%</strong><span>Accuracy</span><p>Reported in the submitted abstract; not recomputed by this website.</p></article>
+          <article class="v4-result"><small>PAPER-REPORTED RESULT</small><strong>82.80%</strong><span>Pixel accuracy</span><p>Reported in the submitted abstract; not recomputed by this website.</p></article>
           <article class="v4-result"><small>PAPER-REPORTED RESULT</small><strong>58.0%</strong><span>mIoU</span><p>Reported in the submitted abstract; not recomputed by this website.</p></article>
-          <article class="v4-result v4-result--wide"><small>SUPPORTED CLAIM</small><h3>Boundary-aware, multi-task segmentation</h3><p>The abstract reports comparison with UNet++, DeepLabV3+ and SegFormer, improved boundary detection and segmentation of visually similar coral types, plus ablation support for UCN, BAR and hierarchical supervision. Baseline values not supplied in the abstract are intentionally not invented here.</p></article>
+          <article class="v4-result v4-result--wide"><small>INTERPRETING THE RESULTS</small><h3>One reported result, not a matched comparison</h3><p>The abstract gives aggregate scores but does not identify the test split or provide matched baseline and ablation scores. The <a href="#research">research section</a> separates published benchmark context from CCA-Net results.</p></article>
         </div>
         <div class="v4-poster-bridge"><div><small>AGU26 · POSTER COMPANION</small><h3>Physical poster → interactive research experience</h3><p>This hub is designed to become the mobile destination behind the final poster QR code. Genuine predictions, failure cases and additional experiment metrics will appear only when real experiment artifacts are connected.</p></div><div class="v4-poster-spec"><b>44 × 44 IN</b><span>MAXIMUM POSTER SIZE</span><em>DEC · 2026</em></div></div>
         <p class="v4-disclosure">RESEARCH DISCLOSURE · ARCHITECTURE EXPLANATION BASED ON THE CCA-NET ABSTRACT · METRICS ARE PAPER-REPORTED · INTERACTIVE GRAPHICS ARE EXPLANATORY, NOT LIVE MODEL INFERENCE</p>
@@ -353,12 +353,30 @@
       <div class="paper-card">
         <div class="paper-topline"><div class="eyebrow">RESEARCH ANCHOR · 07</div><span class="paper-tag">CCA-NET / CORALSCAPES</span></div>
         <h2>A Colour-Constancy and Boundary-Aware Multi-Task Network for Fine-Grained Underwater Coral Reef Semantic Segmentation</h2>
-        <p class="authors">Md Zillur Rahman Saimon · Pravallika Kondapalli · Sourav Das Polok · Muhammad Aumlanul Abrar</p>
+        <p class="authors"><strong>AGU26 presenter:</strong> Md Zillur Rahman Saimon · University of Portsmouth, UK (research affiliation)</p>
+        <p class="note"><a href="https://agu26.ipostersessions.com/default.aspx?s=D1-18-23-5C-57-10-A3-34-1C-45-A2-1E-3E-36-A0-45&amp;guestview=true">View the AGU26 iPoster</a> · OS21E-VR9685</p>
         <div class="metrics">
-          <div><strong>82.80%</strong><span>reported accuracy</span></div>
           <div><strong>58.0%</strong><span>reported mIoU</span></div>
+          <div><strong>82.80%</strong><span>reported pixel accuracy</span></div>
         </div>
-        <p>The abstract reports evaluation on CoralScapes against UNet++, DeepLabV3+, SegFormer and the SegFormer MiT-B2 baseline. It reports improved boundary detection and segmentation of visually similar coral types, with ablation evidence supporting UCN, BAR and hierarchical supervision.</p>
+        <p>CCA-Net normalises underwater colours before encoding and predicts coral classes and boundaries. The AGU26 abstract reports the scores above; the site does not recompute them.</p>
+        <h3>Published benchmarks for context</h3>
+        <p>These external Coralscapes test scores come from <a href="https://openaccess.thecvf.com/content/ICCV2025W/CVAUI%20%26%20AAMVEM/papers/Sauder_The_Coralscapes_Dataset_Semantic_Scene_Understanding_in_Coral_Reefs_ICCVW_2025_paper.pdf#page=5">Sauder et al. (2025), Table 2</a>. The official test set contains 392 images from five held-out reef sites. The abstract does not confirm a matched split or training setup, so this is not a head-to-head comparison.</p>
+        <table class="cca-benchmark" aria-label="External Coralscapes benchmark scores">
+          <thead><tr><th scope="col">Model</th><th scope="col">Pixel acc.</th><th scope="col">mIoU</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SegFormer MiT-B2</th><td>80.90%</td><td>54.68%</td></tr>
+            <tr><th scope="row">UNet++ (ResNet50)</th><td>75.59%</td><td>42.91%</td></tr>
+            <tr><th scope="row">DeepLabV3+ (ResNet50)</th><td>78.17%</td><td>45.72%</td></tr>
+          </tbody>
+        </table>
+        <h3>Proposed tests</h3>
+        <ul class="cca-tests">
+          <li><strong>Boundaries:</strong> Compare models with and without refinement on the same images; report boundary F1 at a stated pixel tolerance.</li>
+          <li><strong>Rare classes:</strong> Report per-class IoU and sample counts, with a matching success and failure crop.</li>
+          <li><strong>Transfer:</strong> Test on a reef survey outside training and report results by site.</li>
+        </ul>
+        <p class="note">Original AGU26 abstract byline: Md Zillur Rahman Saimon, Pravallika Kondapalli, Sourav Das Polok, Muhammad Aumlanul Abrar.</p>
         <p class="note">This work is positioned as a monitoring and analysis tool. It does not directly stop bleaching, pollution or climate change; it aims to improve how underwater reef imagery can be interpreted.</p>
       </div>
     </section>
